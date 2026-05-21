@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Global Reach Lucknow — IELTS General Training Full Mock Exam</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#eef0f4;font-family:'DM Sans',sans-serif;min-height:100vh}
+body{padding:0}
+#root{width:100%;min-height:100vh}
+
+/* ════ LANDING ════ */
+.land{min-height:100vh;background:linear-gradient(160deg,#071120 0%,#0f2244 40%,#1a3a6e 75%,#0d2040 100%);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.land::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.land::after{content:'';position:absolute;bottom:-80px;right:-80px;width:400px;height:400px;border-radius:50%;border:1px solid rgba(200,149,42,.12);pointer-events:none}
+
+.land-nav{display:flex;align-items:center;justify-content:space-between;padding:24px 48px;position:relative;z-index:2}
+.land-logo{display:flex;flex-direction:column}
+.land-logo-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,149,42,.15);border:1px solid rgba(200,149,42,.35);border-radius:20px;padding:5px 13px;width:fit-content;margin-bottom:8px}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:#C8952A;animation:pdot 2s infinite}
+@keyframes pdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.badge-txt{font-size:10px;color:#C8952A;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.land-cname{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:#fff;line-height:1}
+.land-city{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:3px;text-transform:uppercase;margin-top:4px}
+.land-globe{width:90px;height:90px;border:1.5px solid rgba(200,149,42,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;animation:gspin 25s linear infinite}
+@keyframes gspin{to{transform:rotate(360deg)}}
+
+.land-hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 48px 40px;position:relative;z-index:2}
+.land-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:30px;padding:7px 16px;font-size:12px;color:rgba(255,255,255,.6);width:fit-content;margin-bottom:22px}
+.land-h1{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,62px);color:#fff;font-weight:700;line-height:1.05;margin-bottom:14px}
+.land-h1 em{font-style:normal;color:#C8952A}
+.land-sub{font-size:15px;color:rgba(255,255,255,.55);line-height:1.7;max-width:500px;margin-bottom:36px}
+
+.sec-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px;max-width:680px}
+.sec-tile{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 14px;transition:all .22s;cursor:default}
+.sec-tile:hover{background:rgba(255,255,255,.11);border-color:rgba(200,149,42,.4);transform:translateY(-3px)}
+.sec-tile-icon{font-size:24px;margin-bottom:10px}
+.sec-tile-name{font-size:12px;font-weight:700;color:#fff;margin-bottom:4px;letter-spacing:.3px}
+.sec-tile-qs{font-size:22px;font-weight:700;color:#C8952A;line-height:1;margin-bottom:2px}
+.sec-tile-info{font-size:11px;color:rgba(255,255,255,.38);line-height:1.45}
+
+.land-cta-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.land-start{background:linear-gradient(135deg,#C8952A 0%,#e8b558 100%);color:#071120;border:none;border-radius:14px;padding:17px 44px;font-size:16px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.3px;transition:all .2s;white-space:nowrap}
+.land-start:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(200,149,42,.4)}
+.land-start:active{transform:scale(.97)}
+.land-note{font-size:12px;color:rgba(255,255,255,.35);line-height:1.6}
+
+.land-stats{border-top:1px solid rgba(255,255,255,.07);padding:20px 48px;display:flex;gap:40px;position:relative;z-index:2}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat-n{font-size:26px;font-weight:700;color:#C8952A;font-family:'Playfair Display',serif}
+.stat-l{font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px}
+
+/* ════ EXAM SHELL ════ */
+.exam-wrap{display:flex;flex-direction:column;min-height:100vh;background:#f4f5f8}
+.exam-topbar{background:linear-gradient(135deg,#071120,#1a3a6e);padding:0;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.3)}
+.etb-inner{display:flex;align-items:center;justify-content:space-between;padding:13px 24px}
+.etb-left{}
+.etb-centre-lbl{font-size:10px;color:rgba(255,255,255,.4);font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.etb-sec-name{font-family:'Playfair Display',serif;font-size:17px;color:#fff;font-weight:700;margin-top:1px}
+.etb-sec-sub{font-size:11px;color:rgba(255,255,255,.45);margin-top:1px}
+.etimer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 18px;font-size:15px;font-weight:700;color:#fff;font-family:'DM Sans',sans-serif;letter-spacing:.5px;cursor:default}
+.etimer.warn{background:rgba(180,40,40,.4);border-color:rgba(255,100,100,.4);color:#ffaaaa;animation:tblink .9s infinite}
+@keyframes tblink{0%,100%{opacity:1}50%{opacity:.55}}
+
+.exam-tabs{display:flex;background:rgba(0,0,0,.25);border-top:1px solid rgba(255,255,255,.08)}
+.etab{flex:1;padding:11px 8px;font-size:11px;font-weight:700;color:rgba(255,255,255,.35);border:none;background:none;cursor:pointer;transition:all .15s;letter-spacing:.5px;text-transform:uppercase;border-bottom:2.5px solid transparent;font-family:'DM Sans',sans-serif}
+.etab.act{color:#C8952A;border-bottom-color:#C8952A;background:rgba(200,149,42,.1)}
+.etab.done{color:rgba(100,210,130,.8)}
+.etab.done::after{content:' ✓'}
+
+.prog-wrap{height:4px;background:rgba(255,255,255,.08)}
+.prog-bar{height:4px;background:linear-gradient(90deg,#C8952A,#f0c060);transition:width .5s ease}
+
+.exam-layout{display:flex;flex:1;overflow:hidden}
+
+/* Sidebar question palette */
+.q-palette{width:200px;flex-shrink:0;background:#fff;border-right:1px solid #e5e7eb;overflow-y:auto;padding:14px 12px}
+.qp-title{font-size:10px;font-weight:700;color:#888;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px;padding:0 4px}
+.qp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:16px}
+.qp-btn{aspect-ratio:1;border:1.5px solid #e5e7eb;border-radius:6px;background:#f9fafb;cursor:pointer;font-size:11px;font-weight:600;color:#888;transition:all .12s;font-family:'DM Sans',sans-serif}
+.qp-btn.answered{background:#EEF3FF;border-color:#1a3a6e;color:#1a3a6e}
+.qp-btn.current{background:#1a3a6e;border-color:#1a3a6e;color:#fff}
+.qp-btn:hover:not(.current){background:#f0f4ff;border-color:#1a3a6e}
+.qp-part-label{font-size:10px;font-weight:700;color:#C8952A;letter-spacing:.8px;text-transform:uppercase;margin:10px 0 6px;padding:0 2px}
+.qp-legend{margin-top:14px;border-top:1px solid #f0f0f0;padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.qp-leg-item{display:flex;align-items:center;gap:7px;font-size:11px;color:#888}
+.qp-leg-box{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+
+/* Main content */
+.exam-main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.exam-body{flex:1;padding:24px;max-width:800px;margin:0 auto;width:100%}
+
+/* Question blocks */
+.q-block{background:#fff;border:1px solid #e8eaee;border-radius:14px;padding:22px;margin-bottom:16px;transition:box-shadow .15s}
+.q-block:hover{box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.q-meta{font-size:10px;font-weight:700;color:#C8952A;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.q-num-badge{background:#C8952A;color:#fff;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700}
+.q-text{font-size:14px;color:#1a1a2e;line-height:1.7;margin-bottom:16px}
+.context-note{background:#f8f9ff;border-left:3px solid #C8952A;border-radius:0 8px 8px 0;padding:10px 14px;font-size:12px;color:#555;line-height:1.65;margin-bottom:16px;font-style:italic}
+
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;padding:11px 15px;border:1.5px solid #e8eaee;border-radius:10px;cursor:pointer;font-size:13px;color:#222;transition:all .15s;user-select:none;line-height:1.45}
+.opt:hover{background:#f5f7ff;border-color:#1a3a6e}
+.opt.sel{background:#EEF3FF;border-color:#1a3a6e;color:#1a3a6e;font-weight:500}
+.opt-letter{width:28px;height:28px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;transition:all .15s}
+.opt.sel .opt-letter{background:#1a3a6e;color:#fff}
+
+.fill-inp{width:100%;border:1.5px solid #dde1e9;border-radius:10px;padding:11px 15px;font-size:13px;color:#111;background:#fafbff;outline:none;font-family:'DM Sans',sans-serif;transition:all .15s}
+.fill-inp:focus{border-color:#1a3a6e;background:#fff;box-shadow:0 0 0 3px rgba(26,58,110,.08)}
+.fill-hint{font-size:11px;color:#aaa;margin-top:5px}
+
+/* Passage */
+.passage-wrap{background:#fafbff;border:1.5px solid #e8eaee;border-radius:14px;padding:22px;margin-bottom:18px}
+.passage-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#0f2244;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #C8952A}
+.passage-body{font-size:13px;line-height:1.85;color:#333;max-height:260px;overflow-y:auto;padding-right:8px}
+.passage-body::-webkit-scrollbar{width:4px}
+.passage-body::-webkit-scrollbar-thumb{background:#ccd;border-radius:2px}
+.passage-para{margin-bottom:10px}
+.passage-label{font-size:10px;font-weight:700;color:#C8952A;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+
+/* Writing */
+.task-prompt-box{background:#FFFBF2;border:1.5px solid rgba(200,149,42,.3);border-radius:12px;padding:18px 20px;font-size:13px;line-height:1.8;color:#2a1a00;margin-bottom:14px;white-space:pre-line}
+.task-label{font-size:10px;font-weight:700;color:#C8952A;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:8px}
+.wr-area{width:100%;border:1.5px solid #dde1e9;border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.75;color:#111;background:#fafbff;resize:vertical;min-height:160px;outline:none;font-family:'DM Sans',sans-serif;transition:border-color .15s}
+.wr-area:focus{border-color:#1a3a6e;background:#fff}
+.wc-bar{display:flex;align-items:center;justify-content:space-between;margin-top:7px}
+.wc-txt{font-size:12px;color:#aaa;font-weight:500}
+.wc-txt.ok{color:#22c55e;font-weight:600}
+.wc-mini-bar{flex:1;height:4px;background:#e5e7eb;border-radius:2px;margin:0 12px;overflow:hidden}
+.wc-mini-fill{height:4px;background:linear-gradient(90deg,#C8952A,#e8b04a);border-radius:2px;transition:width .3s}
+
+/* Speaking */
+.speak-intro-wrap{text-align:center;padding:3rem 2rem}
+.speak-parts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:420px;margin:24px auto 0}
+.speak-part-card{background:#fff;border:1px solid #e8eaee;border-radius:12px;padding:16px 12px;text-align:center}
+.sp-part{font-size:13px;font-weight:700;color:#1a3a6e;margin-bottom:4px}
+.sp-desc{font-size:11px;color:#888;line-height:1.4;margin-bottom:4px}
+.sp-time{font-size:11px;color:#C8952A;font-weight:600}
+.speak-hint-box{background:#f8f9ff;border-radius:9px;padding:11px 14px;font-size:12px;color:#555;line-height:1.65;margin-bottom:12px}
+.speak-hint-box strong{color:#1a3a6e}
+
+.cue-wrap{background:linear-gradient(135deg,#EEF3FF,#E8EDFF);border:2px solid #1a3a6e;border-radius:14px;padding:20px;margin-bottom:14px}
+.cue-topic{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:#0f2244;margin-bottom:12px;line-height:1.4}
+.cue-say-label{font-size:11px;font-weight:700;color:#1a3a6e;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.cue-pts{list-style:none;display:flex;flex-direction:column;gap:6px}
+.cue-pts li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#1a3a6e;line-height:1.5}
+.cue-arrow{opacity:.45;flex-shrink:0;margin-top:1px}
+.prep-timer-bar{background:rgba(255,255,255,.7);border-radius:8px;padding:8px 14px;margin-top:12px;text-align:center;font-size:12px;font-weight:700;color:#1a3a6e}
+.prep-timer-bar.done{color:#22a050}
+
+/* Map block */
+.map-diagram{background:#f0f8f0;border:1.5px solid #b8d8b8;border-radius:12px;padding:16px;margin-bottom:14px;font-family:monospace}
+.map-title{font-size:12px;font-weight:700;color:#1a6b3a;margin-bottom:10px;text-align:center;font-family:'DM Sans',sans-serif}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:340px;margin:0 auto}
+.map-zone{border:1.5px dashed #5a9a5a;border-radius:8px;padding:8px 10px;text-align:center;font-size:11px;color:#1a4a1a;background:#e8f5e8}
+.map-zone-label{font-weight:700;font-size:10px;color:#1a6b3a;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px}
+.map-zone-q{font-size:13px;font-weight:700;color:#C8952A}
+.map-center{border:2px solid #3a7a3a;background:#d0ecd0;border-radius:8px;padding:6px;text-align:center;font-size:11px;font-weight:700;color:#1a4a1a;grid-column:1/-1}
+
+/* Nav */
+.exam-nav{background:#fff;border-top:1px solid #e8eaee;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;bottom:0;z-index:50;box-shadow:0 -2px 12px rgba(0,0,0,.05)}
+.nav-left{display:flex;gap:8px}
+.nav-btn{display:flex;align-items:center;gap:6px;padding:10px 20px;border:1.5px solid #dde1e9;border-radius:10px;background:#fff;cursor:pointer;font-size:13px;font-weight:500;color:#333;transition:all .12s;font-family:'DM Sans',sans-serif}
+.nav-btn:hover:not(:disabled){background:#f5f7ff;border-color:#1a3a6e}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.nav-submit{background:linear-gradient(135deg,#C8952A,#e8b04a);color:#071120;border:none;border-radius:10px;padding:10px 26px;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;letter-spacing:.2px}
+.nav-submit:hover{opacity:.9;transform:translateY(-1px)}
+.nav-mid{text-align:center}
+.nav-counter{font-size:12px;color:#888;font-weight:500}
+.nav-pct{font-size:11px;color:#C8952A;font-weight:600;margin-top:2px}
+
+/* Section complete overlay */
+.sec-done-msg{background:linear-gradient(135deg,#EDFAF3,#D4F5E3);border:1.5px solid #22c55e;border-radius:12px;padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;gap:12px;font-size:13px;color:#166534}
+.sec-done-icon{font-size:20px}
+
+/* ════ RESULTS ════ */
+.results-wrap{min-height:100vh;background:#f4f5f8;display:flex;flex-direction:column}
+.res-header{background:linear-gradient(135deg,#071120,#1a3a6e);padding:40px 48px;text-align:center}
+.res-centre{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.res-title{font-family:'Playfair Display',serif;font-size:26px;color:#fff;font-weight:700;margin-bottom:28px}
+.res-band-row{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
+.res-band-ring{width:130px;height:130px;border-radius:50%;border:4px solid #C8952A;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(200,149,42,.1)}
+.res-band-num{font-family:'Playfair Display',serif;font-size:50px;color:#C8952A;font-weight:700;line-height:1}
+.res-band-lbl{font-size:10px;color:rgba(255,255,255,.45);letter-spacing:2px;text-transform:uppercase;margin-top:3px}
+.res-band-note{font-size:13px;color:rgba(255,255,255,.55);max-width:200px;text-align:left;line-height:1.6}
+
+.res-body{flex:1;padding:32px 48px;max-width:900px;margin:0 auto;width:100%}
+.res-sec-title{font-size:11px;font-weight:700;color:#888;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;margin-top:28px}
+.res-score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.res-score-card{background:#fff;border:1px solid #e8eaee;border-radius:14px;padding:18px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.rsc-icon{font-size:26px;margin-bottom:8px}
+.rsc-name{font-size:11px;font-weight:700;color:#888;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.rsc-band{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:#1a3a6e;line-height:1}
+.rsc-bar-track{height:5px;background:#eee;border-radius:3px;margin-top:8px}
+.rsc-bar-fill{height:5px;background:linear-gradient(90deg,#C8952A,#e8b04a);border-radius:3px;transition:width 1.2s ease}
+.rsc-qs{font-size:11px;color:#aaa;margin-top:6px}
+
+.res-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+.rdc{background:#fff;border:1px solid #e8eaee;border-radius:14px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.rdc-title{font-size:12px;font-weight:700;color:#1a3a6e;letter-spacing:.3px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.rdc-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f5f5f5;font-size:13px}
+.rdc-row:last-child{border-bottom:none}
+.rdc-q{color:#555;max-width:240px;line-height:1.4}
+.rdc-your{font-weight:600}
+.rdc-your.c{color:#22c55e}
+.rdc-your.w{color:#ef4444}
+.rdc-correct{font-size:11px;color:#22c55e;font-weight:600}
+
+.fb-panel{background:linear-gradient(135deg,#EEF3FF,#E8EDFF);border:1px solid rgba(26,58,110,.15);border-radius:14px;padding:22px;margin-bottom:24px}
+.fb-title{font-size:12px;font-weight:700;color:#1a3a6e;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px}
+.fb-text{font-size:14px;color:#1a3a6e;line-height:1.75}
+
+.centre-info-box{background:#fff;border:1px solid #e8eaee;border-radius:14px;padding:20px 22px;margin-bottom:24px;display:flex;align-items:flex-start;gap:16px}
+.cib-icon{font-size:28px;flex-shrink:0}
+.cib-name{font-size:15px;font-weight:700;color:#0f2244;margin-bottom:4px;font-family:'Playfair Display',serif}
+.cib-text{font-size:13px;color:#555;line-height:1.65}
+
+.res-btns{display:flex;gap:12px;margin-bottom:20px}
+.res-retry{flex:1;padding:14px;border:1.5px solid #dde1e9;border-radius:12px;background:#fff;cursor:pointer;font-size:14px;font-weight:600;color:#333;font-family:'DM Sans',sans-serif;transition:all .15s}
+.res-retry:hover{background:#f5f7ff;border-color:#1a3a6e}
+.res-print{flex:1;padding:14px;background:#1a3a6e;color:#fff;border:none;border-radius:12px;cursor:pointer;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;transition:all .15s}
+.res-print:hover{background:#0f2244;transform:translateY(-1px)}
+.res-answers-toggle{width:100%;padding:12px;border:1.5px solid #dde1e9;border-radius:10px;background:#fff;cursor:pointer;font-size:13px;font-weight:600;color:#1a3a6e;font-family:'DM Sans',sans-serif;margin-bottom:20px;transition:all .15s}
+.res-answers-toggle:hover{background:#f5f7ff}
+
+/* ════ ANSWER KEY ════ */
+.ak-wrap{background:#f9fafb;border-radius:14px;padding:20px;margin-bottom:20px}
+.ak-title{font-size:12px;font-weight:700;color:#888;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px}
+.ak-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ak-item{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:8px 6px;text-align:center}
+.ak-qn{font-size:10px;color:#aaa;font-weight:600}
+.ak-ans{font-size:12px;font-weight:700;color:#1a3a6e;margin-top:2px;word-break:break-word}
+.ak-item.correct{border-color:#22c55e;background:#EDFAF3}
+.ak-item.correct .ak-ans{color:#166534}
+.ak-item.wrong{border-color:#ef4444;background:#FEF2F2}
+.ak-item.wrong .ak-ans{color:#991b1b}
+.ak-item.unanswered{border-color:#f59e0b;background:#FFFBEB}
+.ak-item.unanswered .ak-ans{color:#92400e}
+
+
+/* ════ AUDIO PLAYER ════ */
+.audio-player-wrap{background:linear-gradient(135deg,#071120,#1a3a6e);border-radius:16px;padding:20px 24px;margin-bottom:20px;color:#fff;position:relative}
+.audio-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.audio-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:#fff}
+.audio-subtitle{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;letter-spacing:.5px}
+.audio-badge{background:rgba(200,149,42,.25);border:1px solid rgba(200,149,42,.5);border-radius:20px;padding:4px 12px;font-size:10px;color:#C8952A;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.audio-status{background:rgba(255,255,255,.08);border-radius:10px;padding:12px 16px;margin-bottom:16px;min-height:48px;display:flex;align-items:center;gap:10px}
+.audio-status-dot{width:10px;height:10px;border-radius:50%;background:#888;flex-shrink:0;transition:all .3s}
+.audio-status-dot.playing{background:#22c55e;animation:adot 1s infinite}
+.audio-status-dot.paused{background:#C8952A}
+.audio-status-dot.done{background:#22c55e}
+@keyframes adot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+.audio-status-text{font-size:12px;color:rgba(255,255,255,.75);line-height:1.5;flex:1}
+.audio-progress-wrap{margin-bottom:14px}
+.audio-progress-track{height:6px;background:rgba(255,255,255,.12);border-radius:3px;cursor:pointer;position:relative;overflow:hidden}
+.audio-progress-fill{height:6px;background:linear-gradient(90deg,#C8952A,#e8b04a);border-radius:3px;transition:width .5s linear;pointer-events:none}
+.audio-time-row{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:rgba(255,255,255,.4)}
+.audio-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.audio-btn{border:none;border-radius:10px;padding:10px 18px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;letter-spacing:.3px;display:flex;align-items:center;gap:6px}
+.audio-btn.play{background:linear-gradient(135deg,#C8952A,#e8b04a);color:#071120;flex:1;justify-content:center;font-size:13px;padding:12px}
+.audio-btn.play:hover{opacity:.9;transform:translateY(-1px)}
+.audio-btn.secondary{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.15)}
+.audio-btn.secondary:hover{background:rgba(255,255,255,.18)}
+.audio-btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.audio-speed{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;color:rgba(255,255,255,.8);cursor:pointer;font-family:'DM Sans',sans-serif}
+.audio-speed:hover{background:rgba(255,255,255,.18)}
+.audio-sections-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+.audio-sec-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 6px;font-size:11px;font-weight:600;color:rgba(255,255,255,.55);cursor:pointer;transition:all .15s;text-align:center;font-family:'DM Sans',sans-serif}
+.audio-sec-btn:hover{background:rgba(255,255,255,.14);color:#fff}
+.audio-sec-btn.active{background:rgba(200,149,42,.25);border-color:rgba(200,149,42,.5);color:#C8952A}
+.audio-sec-btn.played{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.3);color:rgba(34,197,94,.8)}
+.audio-warning{background:rgba(200,149,42,.15);border:1px solid rgba(200,149,42,.3);border-radius:10px;padding:10px 14px;font-size:12px;color:#C8952A;margin-bottom:14px;line-height:1.5}
+.audio-once-badge{background:#ef4444;color:#fff;border-radius:4px;padding:2px 7px;font-size:9px;font-weight:700;letter-spacing:.5px;margin-left:6px;vertical-align:middle}
+
+@media print{
+  .exam-topbar,.exam-tabs,.prog-wrap,.exam-nav,.q-palette,.res-btns,.res-answers-toggle,.land-start,.res-print{display:none!important}
+  .exam-wrap,.results-wrap{background:#fff!important}
+  .res-header{background:#1a3a6e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// ─────────────────────────────────────────────
+//  QUESTION DATA
+// ─────────────────────────────────────────────
+const LQ=[
+  // SECTION 1 (Q1–10) – Fill in blanks
+  {type:"fill",meta:"Section 1 · Q1",qn:1,part:"S1",
+   ctx:"Priya is calling Melbourne Language Academy to enquire about enrolment. Complete the enrolment form.",
+   text:"Priya's family name (last name):",ph:"e.g. Mehta",ans:"mehta"},
+  {type:"fill",meta:"Section 1 · Q2",qn:2,part:"S1",
+   text:"City where Priya is currently staying in Australia:",ph:"e.g. Brisbane",ans:"brisbane"},
+  {type:"fill",meta:"Section 1 · Q3",qn:3,part:"S1",
+   text:"Level of English course Priya has been placed in:",ph:"e.g. Upper Intermediate",ans:"upper intermediate"},
+  {type:"fill",meta:"Section 1 · Q4",qn:4,part:"S1",
+   text:"Preferred class schedule: __________ classes",ph:"Morning / Afternoon",ans:"morning"},
+  {type:"fill",meta:"Section 1 · Q5",qn:5,part:"S1",
+   text:"Planned start date — __________ of March",ph:"e.g. 15th",ans:"15th"},
+  {type:"fill",meta:"Section 1 · Q6",qn:6,part:"S1",
+   text:"Course duration: __________ weeks",ph:"e.g. 8",ans:"8"},
+  {type:"fill",meta:"Section 1 · Q7",qn:7,part:"S1",
+   text:"Weekly tuition fee: AUD __________",ph:"e.g. 340",ans:"340"},
+  {type:"fill",meta:"Section 1 · Q8",qn:8,part:"S1",
+   text:"Preferred payment method:",ph:"e.g. bank transfer",ans:"bank transfer"},
+  {type:"fill",meta:"Section 1 · Q9",qn:9,part:"S1",
+   text:"Emergency contact's full name:",ph:"e.g. Rajesh Mehta",ans:"rajesh mehta"},
+  {type:"fill",meta:"Section 1 · Q10",qn:10,part:"S1",
+   text:"Emergency contact phone (digits after 04): 04 __________ 212",ph:"e.g. 93782",ans:"93782"},
+
+  // SECTION 2 (Q11–20) – MCQ + Matching
+  {type:"mcq",meta:"Section 2 · Q11",qn:11,part:"S2",
+   ctx:"A recorded message about a community orientation programme for new migrants in Sydney.",
+   text:"The orientation programme is organised by:",
+   opts:["Australian Federal Government","Newcomers' Welcome Community Centre","City of Sydney Library","Migration Services Australia"],ans:1},
+  {type:"mcq",meta:"Section 2 · Q12",qn:12,part:"S2",
+   text:"How often does the orientation programme take place?",
+   opts:["Every week","Once a fortnight","Once a month","Three times a week"],ans:1},
+  {type:"mcq",meta:"Section 2 · Q13",qn:13,part:"S2",
+   text:"Which of the following services is NOT offered at the orientation?",
+   opts:["English language workshop","Medical check-up","Legal advice session","Banking and financial literacy"],ans:1},
+  {type:"mcq",meta:"Section 2 · Q14",qn:14,part:"S2",
+   text:"To attend the programme, participants must:",
+   opts:["Arrive early on the day without registering","Call at least two days in advance","Register on the council's website","Email the centre one week before"],ans:1},
+  {type:"mcq",meta:"Section 2 · Q15",qn:15,part:"S2",
+   text:"The programme sessions are held at:",
+   opts:["Parramatta Town Hall","Strathfield Community Library","Redfern Neighbourhood Centre","Burwood Civic Centre"],ans:2},
+  {type:"mcq",meta:"Section 2 · Q16 — Matching",qn:16,part:"S2",
+   text:"What activity takes place on MONDAY?",
+   opts:["English language workshop","Employment rights information","Cultural exchange session","Healthcare system orientation","Banking and financial literacy","Public transport and safety"],ans:0},
+  {type:"mcq",meta:"Section 2 · Q17 — Matching",qn:17,part:"S2",
+   text:"What activity takes place on TUESDAY?",
+   opts:["English language workshop","Employment rights information","Cultural exchange session","Healthcare system orientation","Banking and financial literacy","Public transport and safety"],ans:1},
+  {type:"mcq",meta:"Section 2 · Q18 — Matching",qn:18,part:"S2",
+   text:"What activity takes place on WEDNESDAY?",
+   opts:["English language workshop","Employment rights information","Cultural exchange session","Healthcare system orientation","Banking and financial literacy","Public transport and safety"],ans:2},
+  {type:"mcq",meta:"Section 2 · Q19 — Matching",qn:19,part:"S2",
+   text:"What activity takes place on THURSDAY?",
+   opts:["English language workshop","Employment rights information","Cultural exchange session","Healthcare system orientation","Banking and financial literacy","Public transport and safety"],ans:3},
+  {type:"mcq",meta:"Section 2 · Q20 — Matching",qn:20,part:"S2",
+   text:"What activity takes place on FRIDAY?",
+   opts:["English language workshop","Employment rights information","Cultural exchange session","Healthcare system orientation","Banking and financial literacy","Public transport and safety"],ans:4},
+
+  // SECTION 3 (Q21–30) – MCQ + Short Answer
+  {type:"mcq",meta:"Section 3 · Q21",qn:21,part:"S3",
+   ctx:"Two university students, Rahul and Sophie, meet with their academic adviser to discuss a group project on sustainability.",
+   text:"What is the main topic of Rahul and Sophie's group project?",
+   opts:["Water conservation in urban areas","Reducing plastic waste at the university","Renewable energy for student housing","Air quality monitoring on campus"],ans:1},
+  {type:"mcq",meta:"Section 3 · Q22",qn:22,part:"S3",
+   text:"Before starting, the adviser recommends the students should:",
+   opts:["Conduct a class survey first","Review at least ten academic sources","Visit a recycling facility","Start writing the project draft immediately"],ans:1},
+  {type:"mcq",meta:"Section 3 · Q23",qn:23,part:"S3",
+   text:"What concern does Rahul raise about the project?",
+   opts:["The submission deadline is too soon","There are too many team members","They cannot access the library","The topic is too complex for their level"],ans:0},
+  {type:"mcq",meta:"Section 3 · Q24",qn:24,part:"S3",
+   text:"Sophie proposes dividing the project into how many distinct parts?",
+   opts:["Two","Three","Four","Five"],ans:1},
+  {type:"mcq",meta:"Section 3 · Q25",qn:25,part:"S3",
+   text:"The adviser will review a draft if the students submit it by:",
+   opts:["Wednesday afternoon","Friday morning","Thursday evening","Monday at noon"],ans:2},
+  {type:"fill",meta:"Section 3 · Q26",qn:26,part:"S3",
+   text:"The adviser recommends collecting primary data from a __________ conducted on campus.",
+   ph:"one word",ans:"survey"},
+  {type:"fill",meta:"Section 3 · Q27",qn:27,part:"S3",
+   text:"Sophie will use the university's online __________ to find academic journals.",
+   ph:"one word",ans:"database"},
+  {type:"fill",meta:"Section 3 · Q28",qn:28,part:"S3",
+   text:"Which student has agreed to act as group leader?",
+   ph:"first name only",ans:"sophie"},
+  {type:"fill",meta:"Section 3 · Q29",qn:29,part:"S3",
+   text:"The minimum word count for the report is __________ words.",
+   ph:"number",ans:"3000"},
+  {type:"fill",meta:"Section 3 · Q30",qn:30,part:"S3",
+   text:"Where will the group hold their next meeting? The __________ study room.",
+   ph:"one word",ans:"library"},
+
+  // SECTION 4 (Q31–40) – Fill + Map
+  {type:"fill",meta:"Section 4 · Q31",qn:31,part:"S4",
+   ctx:"A geography professor delivers a lecture on urban planning and green spaces.",
+   text:"A 'green space' is any area covered by __________ vegetation within a city.",
+   ph:"one word",ans:"natural"},
+  {type:"fill",meta:"Section 4 · Q32",qn:32,part:"S4",
+   text:"Research shows access to parks reduces __________ levels in urban residents by up to 22%.",
+   ph:"one word",ans:"stress"},
+  {type:"fill",meta:"Section 4 · Q33",qn:33,part:"S4",
+   text:"Ideal maximum distance from home to nearest park: __________ metres",
+   ph:"number",ans:"300"},
+  {type:"fill",meta:"Section 4 · Q34",qn:34,part:"S4",
+   text:"City of Melbourne allocates __________ % of total land area for parks and reserves.",
+   ph:"number",ans:"33"},
+  {type:"fill",meta:"Section 4 · Q35",qn:35,part:"S4",
+   text:"Key challenge: balancing green space with increasing __________ development pressure.",
+   ph:"one word",ans:"residential"},
+  {type:"fill",meta:"Section 4 · Q36",qn:36,part:"S4",
+   text:"'Pocket Parks' are approximately __________ square metres in area.",
+   ph:"number",ans:"200"},
+  {type:"map",meta:"Section 4 · Q37 — Map Labelling",qn:37,part:"S4",
+   text:"The NORTH-WEST zone of Riverdale Community Park contains:",
+   opts:["A — Children's playground","B — Outdoor fitness station","C — Community garden beds","D — Picnic and BBQ area","E — Dog exercise zone","F — Flower garden walk"],ans:0},
+  {type:"map",meta:"Section 4 · Q38 — Map Labelling",qn:38,part:"S4",
+   text:"The NORTH-EAST zone of Riverdale Community Park contains:",
+   opts:["A — Children's playground","B — Outdoor fitness station","C — Community garden beds","D — Picnic and BBQ area","E — Dog exercise zone","F — Flower garden walk"],ans:1},
+  {type:"map",meta:"Section 4 · Q39 — Map Labelling",qn:39,part:"S4",
+   text:"The SOUTH-WEST zone of Riverdale Community Park contains:",
+   opts:["A — Children's playground","B — Outdoor fitness station","C — Community garden beds","D — Picnic and BBQ area","E — Dog exercise zone","F — Flower garden walk"],ans:2},
+  {type:"map",meta:"Section 4 · Q40 — Map Labelling",qn:40,part:"S4",
+   text:"The SOUTH-EAST zone of Riverdale Community Park contains:",
+   opts:["A — Children's playground","B — Outdoor fitness station","C — Community garden beds","D — Picnic and BBQ area","E — Dog exercise zone","F — Flower garden walk"],ans:4},
+];
+
+const P1_TEXT=`The concept of working from home, often called remote work or teleworking, was considered a privilege reserved for a select few professionals until relatively recently. Today, it has become a significant feature of the global employment landscape, and its effects are being discussed by employers, employees, and policy makers alike.
+
+[A] The practice of working remotely began to grow in the early 2000s, largely due to improvements in internet connectivity and affordable personal computers. Technology sector companies were among the earliest adopters. This trend was initially met with scepticism by managers who believed physical presence in the office was essential for productivity and collaboration.
+
+[B] The global health crisis of 2020 forced millions of workers to shift to remote arrangements almost overnight. A Stanford University study found that productivity among remote workers increased by approximately 13 percent. Employees reported fewer distractions, less commuting time, and greater autonomy over their daily schedules.
+
+[C] However, not all workers found the remote work experience positive. Many reported feelings of isolation. Mental health experts raised concerns about the blurring of boundaries between professional and personal life, sleep disruption, and reduced physical activity.
+
+[D] The impact on career development is also debated. Some employees worry that working remotely makes them less visible to management — a phenomenon called 'proximity bias'. Others argue remote work let them demonstrate ability through the quality of their output rather than hours at a desk.
+
+[E] Employers face complex decisions about remote and hybrid models. Maintaining company culture, data security, and managing teams across time zones are key challenges. On the other hand, flexible working arrangements help attract and retain talent. A survey found over 70 percent of job seekers in 2023 actively looked for flexible or remote positions.
+
+[F] Looking ahead, most analysts agree that a 'hybrid' model — splitting time between home and office — will dominate for knowledge workers. Governments in several countries have begun discussing legislation formalising workers' rights to request flexible working from the start of their employment.`;
+
+const P2_TEXT=`Moving to another country to study is an exciting milestone, but it comes with financial responsibilities many students are not prepared for.
+
+[Section A — Bank Account] Opening a local bank account avoids expensive international transaction fees. Most banks offer student accounts with low or zero monthly fees if you provide proof of enrolment. You typically need your passport, student visa, offer letter, and proof of address. Some banks allow you to begin the application online before you leave your home country, saving considerable time after arrival.
+
+[Section B — Budgeting] Creating a monthly budget is the most effective tool for financial management. List your fixed expenses — rent, internet, tuition instalments — then variable ones: food, transport, entertainment. A common approach is the 50/30/20 rule: 50% to needs, 30% to wants, and 20% to savings or emergency funds. Free budgeting apps can categorise spending and send alerts.
+
+[Section C — Working] Most student visas permit limited work hours per week during semester and full-time during university holidays. Working part-time supplements income and provides local experience. However, verify the conditions of your visa — exceeding permitted hours can result in visa cancellation. Jobs in hospitality, retail, tutoring, and delivery services are commonly available for international students.
+
+[Section D — Sending Money] Many students rely on financial support from family. Traditional bank transfers can be slow and costly, charging flat fees and a percentage of the transfer amount. Online money transfer services offer better exchange rates and lower fees. Compare the total cost, exchange rate, and estimated transfer time when choosing a service.
+
+[Section E — Concessions] Most countries offer student concessions that reduce living costs: discounted public transport, museum and cinema entry, and software pricing. Your student ID card is usually sufficient. Research available concessions in your city — cumulative savings over an academic year can be substantial.
+
+[Section F — Mistakes] Common mistakes: relying on credit cards without a repayment plan leads to debt accumulation at high interest rates. Failing to keep financial documents — rental receipts, bank statements, tax records — creates complications for visa renewals. Do not overlook health coverage, as unexpected medical expenses can be devastating where healthcare is not free.`;
+
+const P3_TEXT=`Urban farming — cultivating, processing, and distributing food in or around urban areas — is emerging as one of the most innovative responses to the challenge of feeding growing city populations sustainably.
+
+[Para A] Urban farming is not new. People historically kept kitchen gardens, grew vegetables on balconies, and raised animals in backyards. However, the industrial revolution and large-scale commercial agriculture pushed this to the margins of city life. In the past two decades, driven by food security concerns, environmental sustainability, and the desire for community connection, there has been a strong revival.
+
+[Para B] Urban farming takes many forms. Rooftop gardens grow vegetables, herbs, and fruit trees on otherwise unused building surfaces. Vertical farms stack growing trays in warehouse-style buildings with artificial lighting, producing large quantities of leafy greens using a fraction of conventional water. Community gardens provide shared plots where neighbourhood residents grow food together, fostering social connections and fresh produce access for lower-income areas.
+
+[Para C] A compelling argument for urban farming is its potential to reduce the environmental impact of food production. The global food system accounts for approximately one-third of all greenhouse gas emissions, a significant portion from transporting food over vast distances. Growing food locally drastically shortens transportation distances, reducing 'food miles'. Hydroponics — growing plants without soil using nutrient-rich water — uses up to 90 percent less water than traditional agriculture.
+
+[Para D] Urban farming faces significant challenges. Land availability is the most obvious constraint in densely built cities where every square metre is valuable. Establishing rooftop or vertical farm infrastructure requires high initial investment — specialised equipment, insulation, lighting systems. Critics note that urban farms cannot compete with commercial agriculture's scale and are unlikely to fully replace conventional farming in the foreseeable future.
+
+[Para E] Social and community dimensions are equally important. Research shows community gardens reduce social isolation, improve mental wellbeing, and create collective identity in neighbourhoods lacking shared spaces. In several cities, urban farms have been established in areas with high unemployment, providing skills training, work experience, and paid employment in food production.
+
+[Para F] Government support is growing. City councils have introduced planning regulations requiring new commercial buildings to incorporate rooftop gardens. Financial incentives — grants, reduced water rates, and tax benefits — have been introduced in several major cities in Europe and North America.
+
+[Para G] The future of urban farming depends on technological innovation. Researchers are developing sophisticated systems for monitoring soil health, optimising light exposure, and automating harvesting. Artificial intelligence integration has potential to increase yields and reduce waste significantly. If these technologies become affordable and accessible, urban farming could play a meaningful role in creating resilient, food-secure cities.`;
+
+const RQ=[
+  // PASSAGE 1 Q1–13
+  {type:"tfng",meta:"P1 · Q1",qn:1,pid:0,text:"Remote work was widely practised by all types of businesses before the year 2000.",ans:1},
+  {type:"tfng",meta:"P1 · Q2",qn:2,pid:0,text:"The Stanford University study reported that remote workers were approximately 13% more productive.",ans:0},
+  {type:"tfng",meta:"P1 · Q3",qn:3,pid:0,text:"All employees who worked from home during the global health crisis had a positive experience.",ans:1},
+  {type:"tfng",meta:"P1 · Q4",qn:4,pid:0,text:"Proximity bias means managers tend to unconsciously prefer workers they see regularly in person.",ans:0},
+  {type:"tfng",meta:"P1 · Q5",qn:5,pid:0,text:"The 2023 survey showed that the majority of job seekers wanted exclusively fully remote roles with no office attendance.",ans:1},
+  {type:"tfng",meta:"P1 · Q6",qn:6,pid:0,text:"Several governments are considering formalising the right to request flexible working from the start of employment.",ans:0},
+  {type:"tfng",meta:"P1 · Q7",qn:7,pid:0,text:"The hybrid working model is already legally mandatory in several European countries.",ans:2},
+  {type:"heading",meta:"P1 · Q8 — Paragraph A",qn:8,pid:0,
+   text:"Choose the correct heading for Paragraph [A] (starting 'The practice of working remotely began to grow...'):",
+   opts:["Early growth and initial reactions to teleworking","The psychological difficulties of working remotely","Remote work during a worldwide emergency","Career progression and the visibility problem","How companies benefit from offering remote work","A look at future working models and legislation"],ans:0},
+  {type:"heading",meta:"P1 · Q9 — Paragraph B",qn:9,pid:0,
+   text:"Choose the correct heading for Paragraph [B] (starting 'The global health crisis of 2020...'):",
+   opts:["Early growth and initial reactions to teleworking","The psychological difficulties of working remotely","Remote work during a worldwide emergency","Career progression and the visibility problem","How companies benefit from offering remote work","A look at future working models and legislation"],ans:2},
+  {type:"heading",meta:"P1 · Q10 — Paragraph C",qn:10,pid:0,
+   text:"Choose the correct heading for Paragraph [C] (starting 'However, not all workers...'):",
+   opts:["Early growth and initial reactions to teleworking","The psychological difficulties of working remotely","Remote work during a worldwide emergency","Career progression and the visibility problem","How companies benefit from offering remote work","A look at future working models and legislation"],ans:1},
+  {type:"fill",meta:"P1 · Q11 — Sentence Completion",qn:11,pid:0,
+   text:"Physical presence in the office was believed by traditional managers to be essential for productivity and __________.",
+   ph:"one word from passage",ans:"collaboration"},
+  {type:"fill",meta:"P1 · Q12 — Sentence Completion",qn:12,pid:0,
+   text:"Remote workers reported fewer distractions and a greater sense of __________ over their daily schedules.",
+   ph:"one word from passage",ans:"autonomy"},
+  {type:"fill",meta:"P1 · Q13 — Sentence Completion",qn:13,pid:0,
+   text:"The phenomenon where managers may favour employees they see regularly in person is called __________ bias.",
+   ph:"one word from passage",ans:"proximity"},
+
+  // PASSAGE 2 Q14–27
+  {type:"match-para",meta:"P2 · Q14",qn:14,pid:1,
+   text:"A recommendation to verify the conditions of your student visa before doing any paid work.",
+   opts:["A — Bank Account","B — Budgeting","C — Working","D — Sending Money","E — Concessions","F — Mistakes"],ans:2},
+  {type:"match-para",meta:"P2 · Q15",qn:15,pid:1,
+   text:"Specific documents that are needed to open a bank account.",
+   opts:["A — Bank Account","B — Budgeting","C — Working","D — Sending Money","E — Concessions","F — Mistakes"],ans:0},
+  {type:"match-para",meta:"P2 · Q16",qn:16,pid:1,
+   text:"A mention of services that can offer better currency conversion rates than traditional banks.",
+   opts:["A — Bank Account","B — Budgeting","C — Working","D — Sending Money","E — Concessions","F — Mistakes"],ans:3},
+  {type:"match-para",meta:"P2 · Q17",qn:17,pid:1,
+   text:"A suggestion to use a specific percentage formula to divide your monthly spending.",
+   opts:["A — Bank Account","B — Budgeting","C — Working","D — Sending Money","E — Concessions","F — Mistakes"],ans:1},
+  {type:"match-para",meta:"P2 · Q18",qn:18,pid:1,
+   text:"A warning about the risks of not keeping copies of important financial documents.",
+   opts:["A — Bank Account","B — Budgeting","C — Working","D — Sending Money","E — Concessions","F — Mistakes"],ans:5},
+  {type:"match-para",meta:"P2 · Q19",qn:19,pid:1,
+   text:"Information about reduced-price services available to students in most countries.",
+   opts:["A — Bank Account","B — Budgeting","C — Working","D — Sending Money","E — Concessions","F — Mistakes"],ans:4},
+  {type:"match-para",meta:"P2 · Q20",qn:20,pid:1,
+   text:"An option that allows students to begin a financial process before they travel abroad.",
+   opts:["A — Bank Account","B — Budgeting","C — Working","D — Sending Money","E — Concessions","F — Mistakes"],ans:0},
+  {type:"fill",meta:"P2 · Q21 — Sentence Completion",qn:21,pid:1,
+   text:"Having a local bank account avoids expensive international __________ fees.",
+   ph:"one word",ans:"transaction"},
+  {type:"fill",meta:"P2 · Q22 — Sentence Completion",qn:22,pid:1,
+   text:"The 50/30/20 rule recommends putting 20 percent into __________ or emergency funds.",
+   ph:"one word",ans:"savings"},
+  {type:"fill",meta:"P2 · Q23 — Sentence Completion",qn:23,pid:1,
+   text:"Exceeding permitted work hours can result in serious consequences including visa __________.",
+   ph:"one word",ans:"cancellation"},
+  {type:"fill",meta:"P2 · Q24 — Sentence Completion",qn:24,pid:1,
+   text:"Jobs in hospitality, retail, tutoring, and __________ services are commonly available to international students.",
+   ph:"one word",ans:"delivery"},
+  {type:"fill",meta:"P2 · Q25 — Sentence Completion",qn:25,pid:1,
+   text:"Relying too heavily on credit cards without a repayment plan can lead to debt __________ at high interest rates.",
+   ph:"one word",ans:"accumulation"},
+  {type:"fill",meta:"P2 · Q26 — Short Answer",qn:26,pid:1,
+   text:"According to the passage, what factor should be compared when selecting an online money transfer service? (Give ONE answer)",
+   ph:"e.g. exchange rate",ans:"exchange rate"},
+  {type:"fill",meta:"P2 · Q27 — Short Answer",qn:27,pid:1,
+   text:"Failing to keep copies of important __________ documents can create complications for visa renewals.",
+   ph:"one word",ans:"financial"},
+
+  // PASSAGE 3 Q28–40
+  {type:"heading",meta:"P3 · Q28 — Para A",qn:28,pid:2,
+   text:"Choose the correct heading for Para [A] (starting 'Urban farming is not new...'):",
+   opts:["A historical overview and modern revival","The variety of urban farming methods","Environmental benefits and food miles","Financial and physical obstacles","Benefits for communities and wellbeing","Government policies and incentives","The role of technology in the future","Comparing urban and rural yields"],ans:0},
+  {type:"heading",meta:"P3 · Q29 — Para B",qn:29,pid:2,
+   text:"Choose the correct heading for Para [B] (starting 'Urban farming takes many forms...'):",
+   opts:["A historical overview and modern revival","The variety of urban farming methods","Environmental benefits and food miles","Financial and physical obstacles","Benefits for communities and wellbeing","Government policies and incentives","The role of technology in the future","Comparing urban and rural yields"],ans:1},
+  {type:"heading",meta:"P3 · Q30 — Para C",qn:30,pid:2,
+   text:"Choose the correct heading for Para [C] (starting 'A compelling argument...'):",
+   opts:["A historical overview and modern revival","The variety of urban farming methods","Environmental benefits and food miles","Financial and physical obstacles","Benefits for communities and wellbeing","Government policies and incentives","The role of technology in the future","Comparing urban and rural yields"],ans:2},
+  {type:"heading",meta:"P3 · Q31 — Para D",qn:31,pid:2,
+   text:"Choose the correct heading for Para [D] (starting 'Urban farming faces significant challenges...'):",
+   opts:["A historical overview and modern revival","The variety of urban farming methods","Environmental benefits and food miles","Financial and physical obstacles","Benefits for communities and wellbeing","Government policies and incentives","The role of technology in the future","Comparing urban and rural yields"],ans:3},
+  {type:"heading",meta:"P3 · Q32 — Para E",qn:32,pid:2,
+   text:"Choose the correct heading for Para [E] (starting 'Social and community dimensions...'):",
+   opts:["A historical overview and modern revival","The variety of urban farming methods","Environmental benefits and food miles","Financial and physical obstacles","Benefits for communities and wellbeing","Government policies and incentives","The role of technology in the future","Comparing urban and rural yields"],ans:4},
+  {type:"heading",meta:"P3 · Q33 — Para F",qn:33,pid:2,
+   text:"Choose the correct heading for Para [F] (starting 'Government support is growing...'):",
+   opts:["A historical overview and modern revival","The variety of urban farming methods","Environmental benefits and food miles","Financial and physical obstacles","Benefits for communities and wellbeing","Government policies and incentives","The role of technology in the future","Comparing urban and rural yields"],ans:5},
+  {type:"heading",meta:"P3 · Q34 — Para G",qn:34,pid:2,
+   text:"Choose the correct heading for Para [G] (starting 'The future of urban farming...'):",
+   opts:["A historical overview and modern revival","The variety of urban farming methods","Environmental benefits and food miles","Financial and physical obstacles","Benefits for communities and wellbeing","Government policies and incentives","The role of technology in the future","Comparing urban and rural yields"],ans:6},
+  {type:"fill",meta:"P3 · Q35 — Short Answer",qn:35,pid:2,
+   text:"What fraction of total greenhouse gas emissions does the global food system produce?",
+   ph:"e.g. one-third",ans:"one-third"},
+  {type:"fill",meta:"P3 · Q36 — Short Answer",qn:36,pid:2,
+   text:"What is the name of the farming method that grows plants in nutrient-rich water without soil?",
+   ph:"one word",ans:"hydroponics"},
+  {type:"fill",meta:"P3 · Q37 — Short Answer",qn:37,pid:2,
+   text:"What does the passage describe as the most obvious constraint on urban farming in dense cities?",
+   ph:"two words",ans:"land availability"},
+  {type:"fill",meta:"P3 · Q38 — Short Answer",qn:38,pid:2,
+   text:"In which type of areas have urban farms been deliberately established to provide employment?",
+   ph:"two words",ans:"high unemployment"},
+  {type:"fill",meta:"P3 · Q39 — Sentence Completion",qn:39,pid:2,
+   text:"Some city councils now require new __________ buildings to incorporate rooftop gardens.",
+   ph:"one word",ans:"commercial"},
+  {type:"fill",meta:"P3 · Q40 — Sentence Completion",qn:40,pid:2,
+   text:"The integration of __________ into urban farming operations could increase yields and reduce waste.",
+   ph:"two words",ans:"artificial intelligence"},
+];
+
+const WQ=[
+  {type:"wt",meta:"TASK 1 — Formal Letter | Min. 150 words | ~20 minutes",minW:150,
+   prompt:`You recently completed a six-month English language course at a private language institute in your city. You were very satisfied with the teachers and teaching methods, but you had concerns about the facilities — specifically the classrooms, library resources, and the computer lab.\n\nWrite a letter to the Institute Director. In your letter:\n  •  Introduce yourself and explain when you attended the course\n  •  Describe what you found positive about the course and the teachers\n  •  Explain your concerns about the facilities and suggest specific improvements\n\nWrite at least 150 words.\nYou do NOT need to write your real address.\nBegin your letter:   Dear Director,`},
+  {type:"wt",meta:"TASK 2 — Discussion Essay | Min. 250 words | ~40 minutes",minW:250,
+   prompt:`In many countries, young people are choosing to study or work abroad rather than staying in their home country.\n\nSome people believe this trend is beneficial for both the individual and the country they move to. Others argue that it creates serious problems for the country they leave behind.\n\nDiscuss both views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.`},
+];
+
+const SQ=[
+  {type:"s-intro"},
+  {type:"s-q",meta:"Part 1 · Q1 — Hometown",text:"Where are you from originally? Have you always lived there?",hint:"Talk about your hometown, what you like about it, and whether you've moved recently."},
+  {type:"s-q",meta:"Part 1 · Q2 — Hometown",text:"What do you like most about the place where you currently live?",hint:"Mention specific things — food, people, transport, opportunities, or lifestyle."},
+  {type:"s-q",meta:"Part 1 · Q3 — Hometown",text:"Is there anything you would like to change about where you live? Why?",hint:"Think about infrastructure, environment, facilities, or social aspects."},
+  {type:"s-q",meta:"Part 1 · Q4 — Studies & Work",text:"Are you currently studying or working? What subject or field?",hint:"Describe your course or job, your role, and what you do on a typical day."},
+  {type:"s-q",meta:"Part 1 · Q5 — Studies & Work",text:"Why did you choose that particular subject or career path?",hint:"Talk about motivation, who or what influenced you, and what you enjoy."},
+  {type:"s-q",meta:"Part 1 · Q6 — Studies & Work",text:"Do you have plans to continue your studies or change career in the future?",hint:"Mention specific goals, qualifications you want, or countries you are considering."},
+  {type:"s-q",meta:"Part 1 · Q7 — Free Time",text:"What do you enjoy doing in your free time?",hint:"Give 2–3 specific hobbies with details about how and where you do them."},
+  {type:"s-q",meta:"Part 1 · Q8 — Free Time",text:"Have your hobbies changed since you were younger? How and why?",hint:"Compare past and present interests and explain what caused the change."},
+  {type:"s-q",meta:"Part 1 · Q9 — Technology",text:"How important is technology in your daily life? Could you manage without your smartphone for a week?",hint:"Mention specific apps or devices you rely on and explain why they matter."},
+  {type:"s-q",meta:"Part 1 · Q10 — Food & Culture",text:"Do you enjoy cooking? What traditional dish from your region do you particularly like?",hint:"Describe the dish, the ingredients, when it is eaten, and its cultural significance."},
+  {type:"cue",meta:"Part 2 — Cue Card | 1 minute preparation + 1–2 minutes speaking",
+   topic:"Describe a memorable journey or trip that you have taken.",
+   pts:["where you went and when you went there","who you travelled with, or whether you went alone","what you did or saw during the trip","and explain why this particular journey was so memorable for you"]},
+  {type:"s-q",meta:"Part 3 · Discussion Q1",text:"Why do you think travel has become so popular in recent years? What factors have driven this?",hint:"Consider affordable flights, social media, changing attitudes to leisure, and rising incomes."},
+  {type:"s-q",meta:"Part 3 · Discussion Q2",text:"Some argue that mass tourism damages local cultures and environments. How serious is this problem?",hint:"Discuss the damage caused and propose solutions such as eco-tourism or visitor limits."},
+  {type:"s-q",meta:"Part 3 · Discussion Q3",text:"Do young people today travel for different reasons compared to older generations? How?",hint:"Think about motivations: education, career, social media content, personal growth, adventure."},
+  {type:"s-q",meta:"Part 3 · Discussion Q4",text:"Should governments invest more in domestic or international tourism promotion? Why?",hint:"Consider economic impact, cultural exchange, national identity, and environmental sustainability."},
+  {type:"s-q",meta:"Part 3 · Discussion Q5",text:"How has social media changed the way people choose their travel destinations?",hint:"Think about Instagram, influencers, online reviews, viral content, and travel blogs."},
+  {type:"s-q",meta:"Part 3 · Discussion Q6",text:"Is it important for children to travel to different countries? What benefits can it bring?",hint:"Consider language learning, cultural awareness, building confidence, and broadening perspective."},
+];
+
+// ─────────────────────────────────────────────
+//  CONSTANTS
+// ─────────────────────────────────────────────
+const{useState,useEffect,useRef,useCallback}=React;
+const CENTRE="Global Reach";
+const CITY="Lucknow";
+const LTRS=["A","B","C","D","E","F","G","H"];
+const PASSAGES=[
+  {id:0,title:"Passage 1 — Working from Home: Benefits, Challenges and the Future",body:P1_TEXT},
+  {id:1,title:"Passage 2 — Managing Your Money as an International Student",body:P2_TEXT},
+  {id:2,title:"Passage 3 — Urban Farming: Growing Food in the Heart of the City",body:P3_TEXT},
+];
+const SECS=[
+  {id:0,name:"Listening",icon:"🎧",time:1800,sub:"40 Questions · 30 min",qs:LQ},
+  {id:1,name:"Reading", icon:"📖",time:3600,sub:"40 Questions · 60 min",qs:RQ},
+  {id:2,name:"Writing", icon:"✍️",time:3600,sub:"2 Tasks · 60 min",qs:WQ},
+  {id:3,name:"Speaking",icon:"🎤",time:900, sub:"18 Questions · 14 min",qs:SQ},
+];
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function bandPct(p){if(p>=.9)return"8.5";if(p>=.78)return"7.5";if(p>=.65)return"6.5";if(p>=.52)return"5.5";if(p>=.38)return"4.5";return"4.0"}
+function avgBand(bs){const ns=bs.map(b=>parseFloat(b)).filter(n=>!isNaN(n));if(!ns.length)return"—";return(Math.round(ns.reduce((a,b)=>a+b,0)/ns.length*2)/2).toFixed(1)}
+function chk(q,a){
+  if(q.type==="fill"){
+    if(a===undefined||a==="")return null;
+    const ca=a.trim().toLowerCase(),qa=q.ans.toLowerCase();
+    return ca===qa||ca.includes(qa)||qa.includes(ca);
+  }
+  if(["mcq","tfng","heading","match-para","map"].includes(q.type)){
+    if(a===undefined)return null;
+    return a===q.ans;
+  }
+  if(q.type==="wt"||q.type==="s-q"||q.type==="cue"){
+    if(!a)return null;
+    return a.trim().split(/\s+/).filter(Boolean).length>=(q.minW||10);
+  }
+  return null;
+}
+
+function App(){
+  const[screen,setScreen]=useState("land");
+  const[si,setSi]=useState(0);
+  const[qi,setQi]=useState(0);
+  const[ans,setAns]=useState({});
+  const[times,setTimes]=useState(()=>Object.fromEntries(SECS.map(s=>[s.id,s.time])));
+  const[done,setDone]=useState({});
+  const[showAK,setShowAK]=useState(false);
+  const tmr=useRef(null);
+
+  function tick(idx){
+    clearInterval(tmr.current);
+    tmr.current=setInterval(()=>{
+      setTimes(t=>{
+        const nv={...t,[idx]:Math.max(0,t[idx]-1)};
+        if(nv[idx]===0){
+          clearInterval(tmr.current);
+          setDone(d=>({...d,[idx]:true}));
+          if(idx<3){const nx=idx+1;setSi(nx);setQi(0);setTimeout(()=>tick(nx),80);}
+          else setScreen("results");
+        }
+        return nv;
+      });
+    },1000);
+  }
+
+  function startExam(){setScreen("exam");setSi(0);setQi(0);tick(0);}
+  function retake(){
+    clearInterval(tmr.current);
+    setScreen("land");setSi(0);setQi(0);setAns({});
+    setTimes(Object.fromEntries(SECS.map(s=>[s.id,s.time])));
+    setDone({});setShowAK(false);
+  }
+  function swSec(i){clearInterval(tmr.current);setSi(i);setQi(0);if(!done[i])tick(i);}
+  function submit(){
+    clearInterval(tmr.current);
+    setDone(d=>({...d,[si]:true}));
+    if(si<3){const nx=si+1;setSi(nx);setQi(0);tick(nx);}
+    else setScreen("results");
+  }
+  function setA(k,v){setAns(a=>({...a,[k]:v}));}
+
+  function calcBand(idx){
+    const qs=SECS[idx].qs.filter(q=>q.type!=="s-intro");
+    if(!qs.length)return"—";
+    let c=0;
+    qs.forEach((q,i)=>{const r=chk(q,ans[idx+"-"+i]);if(r===true)c++;});
+    return bandPct(c/qs.length);
+  }
+
+  if(screen==="land")return React.createElement(Landing,{onStart:startExam});
+  if(screen==="results"){
+    const bands=SECS.map((_,i)=>calcBand(i));
+    return React.createElement(Results,{bands,ans,onRetake:retake,showAK,setShowAK});
+  }
+
+  const sec=SECS[si];
+  const qs=sec.qs;
+  const visQs=qs.filter(q=>q.type!=="s-intro");
+  const answered=visQs.filter((_,i)=>ans[si+"-"+i]!==undefined&&ans[si+"-"+i]!=="").length;
+  const pct=visQs.length?Math.round(answered/visQs.length*100):0;
+  const t=times[si]||0;
+  const q=qs[qi];
+
+  return React.createElement("div",{className:"exam-wrap"},
+    React.createElement("div",{className:"exam-topbar"},
+      React.createElement("div",{className:"etb-inner"},
+        React.createElement("div",{className:"etb-left"},
+          React.createElement("div",{className:"etb-centre-lbl"},CENTRE+" · "+CITY+" · IELTS GT Mock"),
+          React.createElement("div",{className:"etb-sec-name"},sec.icon+" "+sec.name),
+          React.createElement("div",{className:"etb-sec-sub"},sec.sub+" · "+pct+"% answered")
+        ),
+        React.createElement("div",{className:"etimer"+(t<300?" warn":"")},
+          "⏱ ",fmt(t))
+      ),
+      React.createElement("div",{className:"exam-tabs"},
+        SECS.map((s,i)=>React.createElement("button",{
+          key:i,className:"etab"+(si===i?" act":"")+(done[i]?" done":""),
+          onClick:()=>swSec(i)
+        },s.icon+" "+s.name))
+      ),
+      React.createElement("div",{className:"prog-wrap"},
+        React.createElement("div",{className:"prog-bar",style:{width:pct+"%"}}))
+    ),
+    React.createElement("div",{className:"exam-layout"},
+      React.createElement(QPalette,{qs:visQs,si,qi,setQi:i=>setQi(i),ans}),
+      React.createElement("div",{className:"exam-main"},
+        React.createElement("div",{className:"exam-body"},
+          si===0&&React.createElement(AudioPlayer,null),
+          done[si]&&React.createElement("div",{className:"sec-done-msg"},
+            React.createElement("span",{className:"sec-done-icon"},"✅"),
+            "This section is submitted. You can still review your answers."),
+          React.createElement(QRenderer,{q,qi,si,ans,setA,done:done[si]})
+        ),
+        React.createElement("div",{className:"exam-nav"},
+          React.createElement("div",{className:"nav-left"},
+            React.createElement("button",{className:"nav-btn",onClick:()=>setQi(i=>Math.max(0,i-1)),disabled:qi===0},"← Prev"),
+            React.createElement("button",{className:"nav-btn",onClick:()=>setQi(i=>Math.min(qs.length-1,i+1)),disabled:qi===qs.length-1},"Next →")
+          ),
+          React.createElement("div",{className:"nav-mid"},
+            React.createElement("div",{className:"nav-counter"},(qi+1)+" of "+qs.length+" questions"),
+            React.createElement("div",{className:"nav-pct"},answered+" answered ("+pct+"%)")
+          ),
+          React.createElement("button",{className:"nav-submit",onClick:submit},
+            si<3?"Submit & Next Section ▶":"Finish Exam ✓")
+        )
+      )
+    )
+  );
+}
+
+
+function AudioPlayer(){
+  return React.createElement("div",{dangerouslySetInnerHTML:{__html:`
+<div class="audio-player-wrap" id="audio-player">
+  <div class="audio-header">
+    <div>
+      <div class="audio-title">🎧 IELTS Listening Audio Player</div>
+      <div class="audio-subtitle">Browser Text-to-Speech • British English • IELTS Format</div>
+    </div>
+    <div class="audio-badge">LIVE AUDIO <span class="audio-once-badge">1x ONLY</span></div>
+  </div>
+
+  <div class="audio-warning">
+    ⚠️ <strong>Real IELTS Rule:</strong> Audio is played ONCE only. In this mock test, you may pause but <strong>do not replay</strong> sections. Use headphones for best experience.
+    <br>💡 <strong>Tip:</strong> Read questions first, then press Play.
+  </div>
+
+  <div class="audio-status">
+    <div class="audio-status-dot" id="audio-dot"></div>
+    <div class="audio-status-text" id="audio-status-txt">Ready — Click Play to start Section 1</div>
+  </div>
+
+  <div class="audio-progress-wrap">
+    <div class="audio-progress-track">
+      <div class="audio-progress-fill" id="audio-prog-fill" style="width:0%"></div>
+    </div>
+    <div class="audio-time-row">
+      <span id="audio-time">00:00 / 00:00</span>
+      <span style="color:rgba(255,255,255,.4);font-size:11px">Estimated duration</span>
+    </div>
+  </div>
+
+  <div class="audio-controls">
+    <button class="audio-btn play" id="audio-play-btn" onclick="audioPlayPause()">▶ Play Audio — Section 1</button>
+    <button class="audio-btn secondary" onclick="audioStop()">⏹ Stop</button>
+    <button class="audio-btn secondary" id="audio-speed-btn" onclick="
+      const speeds=[0.75,0.88,1.0,1.1];
+      const cur=speeds.indexOf(audioState.rate);
+      const next=speeds[(cur+1)%speeds.length];
+      audioSetSpeed(next);
+    ">🔄 Speed: 0.88x</button>
+  </div>
+
+  <div class="audio-sections-row">
+    <button class="audio-sec-btn" id="audio-sec-0" onclick="audioJumpSection(0)">🎧 Section 1<br><span style="font-size:10px;opacity:.6">Q1–10</span></button>
+    <button class="audio-sec-btn" id="audio-sec-1" onclick="audioJumpSection(1)">🎧 Section 2<br><span style="font-size:10px;opacity:.6">Q11–20</span></button>
+    <button class="audio-sec-btn" id="audio-sec-2" onclick="audioJumpSection(2)">🎧 Section 3<br><span style="font-size:10px;opacity:.6">Q21–30</span></button>
+    <button class="audio-sec-btn" id="audio-sec-3" onclick="audioJumpSection(3)">🎧 Section 4<br><span style="font-size:10px;opacity:.6">Q31–40</span></button>
+  </div>
+</div>
+`}});
+}
+
+function QPalette({qs,si,qi,setQi,ans}){
+  const parts={};
+  qs.forEach((q,i)=>{
+    const p=q.part||("P"+(si+1));
+    if(!parts[p])parts[p]=[];
+    parts[p].push({q,i});
+  });
+  return React.createElement("div",{className:"q-palette"},
+    React.createElement("div",{className:"qp-title"},"Questions"),
+    Object.entries(parts).map(([pname,items])=>React.createElement("div",{key:pname},
+      React.createElement("div",{className:"qp-part-label"},pname),
+      React.createElement("div",{className:"qp-grid"},
+        items.map(({q,i})=>{
+          const v=ans[si+"-"+i];
+          const answered=v!==undefined&&v!=="";
+          return React.createElement("button",{
+            key:i,
+            className:"qp-btn"+(qi===i?" current":answered?" answered":""),
+            onClick:()=>setQi(i),
+            title:"Q"+(q.qn||i+1)
+          },q.qn||i+1);
+        })
+      )
+    )),
+    React.createElement("div",{className:"qp-legend"},
+      React.createElement("div",{className:"qp-leg-item"},
+        React.createElement("div",{className:"qp-leg-box",style:{background:"#1a3a6e"}}),"Current"),
+      React.createElement("div",{className:"qp-leg-item"},
+        React.createElement("div",{className:"qp-leg-box",style:{background:"#EEF3FF",border:"1.5px solid #1a3a6e"}}),"Answered"),
+      React.createElement("div",{className:"qp-leg-item"},
+        React.createElement("div",{className:"qp-leg-box",style:{background:"#f9fafb",border:"1.5px solid #e5e7eb"}}),"Unanswered")
+    )
+  );
+}
+
+function QRenderer({q,qi,si,ans,setA}){
+  const k=si+"-"+qi;
+  const val=ans[k];
+  const[prep,setPrep]=useState(60);
+  const[prepDone,setPrepDone]=useState(false);
+  const pref=useRef(null);
+
+  useEffect(()=>{
+    if(q.type==="cue"){
+      clearInterval(pref.current);setPrep(60);setPrepDone(false);
+      pref.current=setInterval(()=>setPrep(p=>{if(p<=1){clearInterval(pref.current);setPrepDone(true);return 0;}return p-1;}),1000);
+    }
+    return()=>clearInterval(pref.current);
+  },[qi,q.type]);
+
+  if(q.type==="s-intro")return React.createElement("div",{className:"speak-intro-wrap"},
+    React.createElement("div",{style:{fontSize:"60px",marginBottom:"16px"}},"🎤"),
+    React.createElement("div",{style:{fontFamily:"'Playfair Display',serif",fontSize:"22px",fontWeight:700,color:"#0f2244",marginBottom:"10px"}},"Speaking Test — 3 Parts"),
+    React.createElement("p",{style:{fontSize:"14px",color:"#555",lineHeight:"1.7",maxWidth:"400px",margin:"0 auto 8px"}},"This simulates a face-to-face IELTS interview. Speak each answer aloud, then type key points and notes below each question."),
+    React.createElement("div",{className:"speak-parts-grid"},
+      [["Part 1","10 personal questions","4–5 min"],["Part 2","Cue card topic","3–4 min"],["Part 3","Discussion","4–5 min"]].map(([p,d,t])=>
+        React.createElement("div",{key:p,className:"speak-part-card"},
+          React.createElement("div",{className:"sp-part"},p),
+          React.createElement("div",{className:"sp-desc"},d),
+          React.createElement("div",{className:"sp-time"},t)
+        )
+      )
+    )
+  );
+
+  const showPassage=q.pid!==undefined;
+  const pid=q.pid;
+
+  return React.createElement("div",null,
+    showPassage&&React.createElement(PassageBlock,{pid,qi}),
+    q.ctx&&React.createElement("div",{className:"context-note"},q.ctx),
+    q.type==="map"&&React.createElement("div",{className:"map-diagram"},
+      React.createElement("div",{className:"map-title"},"📍 Riverdale Community Park — Planned Layout (Not to Scale)"),
+      React.createElement("div",{className:"map-grid"},
+        React.createElement("div",{className:"map-zone"},React.createElement("div",{className:"map-zone-label"},"North-West"),React.createElement("div",{className:"map-zone-q"},"Q37")),
+        React.createElement("div",{className:"map-zone"},React.createElement("div",{className:"map-zone-label"},"North-East"),React.createElement("div",{className:"map-zone-q"},"Q38")),
+        React.createElement("div",{className:"map-center"},"🌊 Central Pond"),
+        React.createElement("div",{className:"map-zone"},React.createElement("div",{className:"map-zone-label"},"South-West"),React.createElement("div",{className:"map-zone-q"},"Q39")),
+        React.createElement("div",{className:"map-zone"},React.createElement("div",{className:"map-zone-label"},"South-East"),React.createElement("div",{className:"map-zone-q"},"Q40"))
+      )
+    ),
+    React.createElement("div",{className:"q-block"},
+      React.createElement("div",{className:"q-meta"},
+        React.createElement("span",{className:"q-num-badge"},q.qn||qi+1),
+        q.meta
+      ),
+      React.createElement("div",{className:"q-text"},q.text),
+      q.type==="mcq"||q.type==="tfng"||q.type==="heading"||q.type==="match-para"||q.type==="map"
+        ?React.createElement("div",{className:"opts"},
+          (q.opts||["TRUE","FALSE","NOT GIVEN"]).map((o,i)=>
+            React.createElement("div",{key:i,className:"opt"+(val===i?" sel":""),onClick:()=>setA(k,i)},
+              React.createElement("span",{className:"opt-letter"},LTRS[i]),o
+            )
+          )
+        )
+        :q.type==="fill"
+        ?React.createElement("div",null,
+          React.createElement("input",{className:"fill-inp",placeholder:q.ph||"Your answer",value:val||"",
+            onChange:e=>setA(k,e.target.value)}),
+          React.createElement("div",{className:"fill-hint"},"Write your answer above")
+         )
+        :q.type==="wt"
+        ?React.createElement("div",null,
+          React.createElement("div",{className:"task-label"},q.meta),
+          React.createElement("div",{className:"task-prompt-box"},q.prompt),
+          React.createElement("textarea",{className:"wr-area",placeholder:"Write your answer here...",
+            value:val||"",onChange:e=>setA(k,e.target.value)}),
+          React.createElement(WordCount,{text:val,minW:q.minW})
+         )
+        :q.type==="s-q"
+        ?React.createElement("div",null,
+          React.createElement("div",{className:"speak-hint-box"},React.createElement("strong",null,"💡 Examiner tip: "),q.hint),
+          React.createElement("textarea",{className:"wr-area",style:{minHeight:"90px"},
+            placeholder:"Type key points / notes for your spoken answer...",
+            value:val||"",onChange:e=>setA(k,e.target.value)}),
+          React.createElement("div",{className:"fill-hint"},"Notes: "+(val?val.trim().split(/\s+/).filter(Boolean).length:0)+" words")
+         )
+        :q.type==="cue"
+        ?React.createElement("div",null,
+          React.createElement("div",{className:"cue-wrap"},
+            React.createElement("div",{className:"cue-topic"},q.topic),
+            React.createElement("div",{className:"cue-say-label"},"You should say:"),
+            React.createElement("ul",{className:"cue-pts"},
+              q.pts.map((p,i)=>React.createElement("li",{key:i},React.createElement("span",{className:"cue-arrow"},"→"),p))
+            ),
+            React.createElement("div",{className:"prep-timer-bar"+(prepDone?" done":"")},
+              prepDone?"⚡ Preparation time over — begin speaking for 1–2 minutes!":
+              "📝 Preparation: "+prep+"s remaining — make notes below"
+            )
+          ),
+          React.createElement("textarea",{className:"wr-area",style:{minHeight:"100px"},
+            placeholder:"Write preparation notes here — key points, vocabulary, examples...",
+            value:val||"",onChange:e=>setA(k,e.target.value)}),
+          React.createElement("div",{className:"fill-hint"},"Notes: "+(val?val.trim().split(/\s+/).filter(Boolean).length:0)+" words")
+         )
+        :null
+    )
+  );
+}
+
+function PassageBlock({pid,qi}){
+  const[open,setOpen]=useState(true);
+  const p=PASSAGES[pid];
+  if(!p)return null;
+  return React.createElement("div",{className:"passage-wrap"},
+    React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",cursor:"pointer",marginBottom:open?"14px":"0"},onClick:()=>setOpen(o=>!o)},
+      React.createElement("div",{className:"passage-title",style:{marginBottom:0}},p.title),
+      React.createElement("span",{style:{fontSize:"12px",color:"#C8952A",fontWeight:700}},open?"▲ Collapse":"▼ Read Passage")
+    ),
+    open&&React.createElement("div",null,
+      React.createElement("div",{className:"passage-label"},"Read the passage carefully, then answer the questions"),
+      React.createElement("div",{className:"passage-body"},
+        p.body.split("\n\n").map((para,i)=>React.createElement("p",{key:i,className:"passage-para"},para))
+      )
+    )
+  );
+}
+
+function WordCount({text,minW}){
+  const words=text?text.trim().split(/\s+/).filter(Boolean).length:0;
+  const pct=Math.min(100,Math.round(words/minW*100));
+  return React.createElement("div",{className:"wc-bar"},
+    React.createElement("span",{className:"wc-txt"+(words>=minW?" ok":"")},
+      "Words: "+words+" / "+minW+" minimum"+(words>=minW?" ✓":"")),
+    React.createElement("div",{className:"wc-mini-bar"},
+      React.createElement("div",{className:"wc-mini-fill",style:{width:pct+"%"}}))
+  );
+}
+
+function Results({bands,ans,onRetake,showAK,setShowAK}){
+  const ob=avgBand(bands);
+  const fb={
+    "8.5":"Exceptional performance! You are very well prepared for the real IELTS exam. Maintain this consistency and you are on track for an excellent official band score.",
+    "7.5":"Strong performance. You demonstrate clear command of English across all four skills. Focus on precision in writing and natural fluency in speaking to reach Band 8.",
+    "6.5":"Good performance. You meet requirements for most overseas university programmes. Expand vocabulary range, work on complex grammar, and practise cohesion in writing.",
+    "5.5":"Moderate performance. Strengthen reading comprehension, writing task achievement, and speaking fluency. Consistent daily practice for 6–8 weeks is recommended.",
+    "4.5":"Below target for most study abroad programmes. Intensive preparation is required. A structured coaching programme at Global Reach is strongly recommended.",
+    "4.0":"Significant improvement needed across all four skills. Please speak to our expert trainers at Global Reach Lucknow for a personalised preparation plan."
+  };
+  const barW=b=>{const n=parseFloat(b);if(isNaN(n))return"0%";return Math.round((n-4)/(9-4)*100)+"%"};
+
+  const getAKItems=(si)=>SECS[si].qs.filter(q=>q.type!=="s-intro"&&q.type!=="wt"&&q.type!=="s-q"&&q.type!=="cue").map((q,i)=>{
+    const v=ans[si+"-"+i];const r=chk(q,v);
+    let dispAns="—";
+    if(v!==undefined&&v!==""){
+      if(q.type==="fill")dispAns=v;
+      else if(q.type==="tfng")dispAns=["TRUE","FALSE","NOT GIVEN"][v]||v;
+      else if(["mcq","heading","match-para","map"].includes(q.type))dispAns=(q.opts||[])[v]||LTRS[v]||v;
+    }
+    let correctAns="";
+    if(q.type==="fill")correctAns=q.ans;
+    else if(q.type==="tfng")correctAns=["TRUE","FALSE","NOT GIVEN"][q.ans];
+    else if(["mcq","heading","match-para","map"].includes(q.type))correctAns=(q.opts||[])[q.ans]||LTRS[q.ans];
+    return{q,i,v,r,dispAns,correctAns};
+  });
+
+  return React.createElement("div",{className:"results-wrap"},
+    React.createElement("div",{className:"res-header"},
+      React.createElement("div",{className:"res-centre"},CENTRE+" · "+CITY+" · IELTS General Training Mock Test Result"),
+      React.createElement("div",{className:"res-title"},"Your Estimated Band Score"),
+      React.createElement("div",{className:"res-band-row"},
+        React.createElement("div",{className:"res-band-ring"},
+          React.createElement("div",{className:"res-band-num"},ob),
+          React.createElement("div",{className:"res-band-lbl"},"Overall Band")
+        ),
+        React.createElement("div",{className:"res-band-note"},
+          fb[ob]||fb["5.5"]
+        )
+      )
+    ),
+    React.createElement("div",{className:"res-body"},
+      React.createElement("div",{className:"res-sec-title"},"Section-wise Band Scores"),
+      React.createElement("div",{className:"res-score-grid"},
+        SECS.map((s,i)=>{
+          const qs=s.qs.filter(q=>!["s-intro"].includes(q.type));
+          const correct=qs.filter((q,j)=>chk(q,ans[i+"-"+j])===true).length;
+          const total=qs.length;
+          return React.createElement("div",{key:i,className:"res-score-card"},
+            React.createElement("div",{className:"rsc-icon"},s.icon),
+            React.createElement("div",{className:"rsc-name"},s.name),
+            React.createElement("div",{className:"rsc-band"},bands[i]),
+            React.createElement("div",{className:"rsc-bar-track"},
+              React.createElement("div",{className:"rsc-bar-fill",style:{width:barW(bands[i])}})),
+            React.createElement("div",{className:"rsc-qs"},correct+" / "+total+" answered correctly")
+          );
+        })
+      ),
+      React.createElement("div",{className:"fb-panel"},
+        React.createElement("div",{className:"fb-title"},"🎯 Examiner Feedback — "+CENTRE+" Lucknow"),
+        React.createElement("div",{style:{fontSize:"14px",color:"#1a3a6e",lineHeight:"1.75"}},fb[ob]||fb["5.5"])
+      ),
+      React.createElement("div",{className:"centre-info-box"},
+        React.createElement("div",{className:"cib-icon"},"📍"),
+        React.createElement("div",null,
+          React.createElement("div",{className:"cib-name"},CENTRE+" — "+CITY),
+          React.createElement("div",{className:"cib-text"},"For personalised IELTS coaching, weekly mock tests, writing correction, and speaking practice sessions, visit our centre. Our expert trainers have helped hundreds of students achieve their target band scores and secure admission to universities in UK, Canada, Australia, and New Zealand.")
+        )
+      ),
+      React.createElement("div",{className:"res-btns"},
+        React.createElement("button",{className:"res-retry",onClick:onRetake},"↺ Retake Full Test"),
+        React.createElement("button",{className:"res-print",onClick:()=>window.print()},"🖨 Print Results")
+      ),
+      React.createElement("button",{className:"res-answers-toggle",onClick:()=>setShowAK(s=>!s)},
+        showAK?"▲ Hide Answer Key":"▼ Show Full Answer Key & Review"),
+      showAK&&React.createElement("div",null,
+        [0,1].map(si=>React.createElement("div",{key:si,className:"ak-wrap"},
+          React.createElement("div",{className:"ak-title"},SECS[si].icon+" "+SECS[si].name+" — Answer Key"),
+          React.createElement("div",{className:"ak-grid"},
+            getAKItems(si).map(({q,i,r,dispAns,correctAns})=>
+              React.createElement("div",{key:i,className:"ak-item"+(r===true?" correct":r===false?" wrong":dispAns==="—"?" unanswered":"")},
+                React.createElement("div",{className:"ak-qn"},"Q"+(q.qn||i+1)),
+                React.createElement("div",{className:"ak-ans"},r===false?correctAns:dispAns||"—")
+              )
+            )
+          )
+        ))
+      )
+    )
+  );
+}
+
+function Landing({onStart}){
+  return React.createElement("div",{className:"land"},
+    React.createElement("div",{className:"land-nav"},
+      React.createElement("div",{className:"land-logo"},
+        React.createElement("div",{className:"land-logo-badge"},
+          React.createElement("span",{className:"badge-dot"}),
+          React.createElement("span",{className:"badge-txt"},"IELTS General Training · Full Mock Exam")
+        ),
+        React.createElement("div",{className:"land-cname"},CENTRE),
+        React.createElement("div",{className:"land-city"},CITY+" · Study Abroad Consultancy")
+      ),
+      React.createElement("div",{className:"land-globe"},"🌐")
+    ),
+    React.createElement("div",{className:"land-hero"},
+      React.createElement("div",{className:"land-tag"},"📋 Official Format · 4 Sections · 40+40 Questions"),
+      React.createElement("h1",{className:"land-h1"},
+        "Complete IELTS ",React.createElement("em",null,"General Training"),React.createElement("br"),"Mock Exam Portal"
+      ),
+      React.createElement("p",{className:"land-sub"},"Full-length practice test with real question types — 40 Listening + 40 Reading + 2 Writing Tasks + Full Speaking Interview. Live timers, question palette, and instant band score."),
+      React.createElement("div",{className:"sec-strip"},
+        SECS.map(s=>React.createElement("div",{key:s.id,className:"sec-tile"},
+          React.createElement("div",{className:"sec-tile-icon"},s.icon),
+          React.createElement("div",{className:"sec-tile-name"},s.name),
+          React.createElement("div",{className:"sec-tile-qs"},s.id<2?"40":s.id===2?"2":"18"),
+          React.createElement("div",{className:"sec-tile-info"},s.sub)
+        ))
+      ),
+      React.createElement("div",{className:"land-cta-row"},
+        React.createElement("button",{className:"land-start",onClick:onStart},"▶  Start Full Mock Exam Now"),
+        React.createElement("div",{className:"land-note"},"Timers run per section automatically.\nNavigate freely within each section.\nInstant band score + answer key at the end.")
+      )
+    ),
+    React.createElement("div",{className:"land-stats"},
+      [["100+","Total Questions"],["2.75 hrs","Exam Duration"],["4","Sections"],["9.0","Max Band Score"]].map(([n,l])=>
+        React.createElement("div",{key:l,className:"stat"},
+          React.createElement("div",{className:"stat-n"},n),
+          React.createElement("div",{className:"stat-l"},l)
+        )
+      )
+    )
+  );
+}
+
+
+// ═══════════════════════════════════════════════
+// AUDIO ENGINE — Web Speech Synthesis
+// ═══════════════════════════════════════════════
+const AUDIO_SCRIPTS = {"s1_intro": "Section One. Questions one to ten. You will hear a conversation between a student named Priya and a receptionist at Melbourne Language Academy. Priya is calling to enquire about enrolling in an English course. First, you have some time to look at questions one to ten.", "s1_main": "Now listen carefully. Receptionist: Good morning, Melbourne Language Academy, Sarah speaking. How can I help you today? Priya: Hello, good morning. My name is Priya. I am calling to get some information about enrolling in a course at your school. Receptionist: Of course, Priya. Could I confirm your last name please? Priya: Yes, it is Mehta. M. E. H. T. A. Receptionist: Thank you. And where are you currently based? Are you already in Melbourne? Priya: I am currently staying in Brisbane, but I will be relocating to Melbourne next month. Receptionist: Now, which level of General English were you considering? We offer Elementary, Pre-Intermediate, Intermediate, Upper Intermediate, and Advanced. Priya: I took an online placement test on your website last week, and it suggested I should join the Upper Intermediate level. Receptionist: Excellent. And did you have a time preference? We offer morning classes from eight-thirty to twelve-thirty, and afternoon classes from one-thirty to five-thirty. Priya: I would prefer morning classes, as I plan to work part-time in the afternoons. Receptionist: Perfect. Now, when were you thinking of starting? Priya: I would like to start on the fifteenth of March, if that is still possible. Receptionist: Yes, the fifteenth of March intake is still open. Our standard course runs for eight weeks. Priya: Eight weeks sounds fine. What is the weekly fee? Receptionist: For Upper Intermediate, the tuition fee is three hundred and forty Australian dollars per week. Priya: And how can I pay? Receptionist: We accept bank transfer, which is the most common method for international students. Priya: I will need to list an emergency contact. His name is Rajesh Mehta. R. A. J. E. S. H. Receptionist: And a contact phone number? Priya: His mobile is zero four, nine three seven, eight two, two one two. Receptionist: Wonderful. I have all the details. I will email you a confirmation shortly. Priya: Thank you very much. Goodbye. Receptionist: Goodbye, Priya. Have a great day.", "s1_end": "That is the end of Section One. You now have thirty seconds to check your answers to questions one to ten.", "s2_intro": "Section Two. Questions eleven to twenty. You will hear a recorded information message about a community orientation programme for new migrants in Sydney. Listen carefully and answer questions eleven to twenty.", "s2_main": "Welcome to the Newcomers Welcome Community Centre orientation programme information line. This programme is organised by the Newcomers Welcome Community Centre and runs once every two weeks, providing a range of services and activities to help newly arrived residents settle into their new community. Services provided include: an English language workshop, a session on employment rights, a healthcare orientation, banking and financial literacy guidance, and cultural exchange activities. Please note that medical check-ups are not part of our programme and must be arranged separately through your local general practitioner. To attend, participants must register at least two days before the session by calling this number between nine am and five pm on weekdays. Walk-in attendance is not permitted. Our sessions are held at the Redfern Neighbourhood Centre, conveniently located near Redfern railway station. Now please listen carefully to the weekly schedule of activities. Monday: Our sessions begin with an English language workshop to help you improve your communication skills. Tuesday: Employment rights information. Learn about your legal rights as a worker in Australia. Wednesday: Cultural exchange session. Share your traditions while learning about Australian customs. Thursday: Healthcare system orientation. Understand how to access medical services and find a local doctor. Friday: We close the week with a session on banking and financial literacy. Thank you for calling. We look forward to welcoming you.", "s2_end": "That is the end of Section Two. You now have thirty seconds to check your answers to questions eleven to twenty.", "s3_intro": "Section Three. Questions twenty one to thirty. You will hear a discussion between two university students, Rahul and Sophie, and their academic adviser. They are talking about a group project on environmental sustainability. Listen carefully and answer questions twenty one to thirty.", "s3_main": "Adviser: Come in, Rahul, Sophie. Have a seat. I understand you wanted to discuss your group project. Sophie: Yes, we wanted to clarify a few things before we get started. Our project is on reducing plastic waste in our university. We felt it was the most relevant and achievable topic. Adviser: That sounds like a great choice. Before anything else, I strongly recommend you review at least ten academic sources. Building a solid theoretical foundation will strengthen your arguments considerably. Rahul: That makes sense. Though I am a little worried. Our final submission date is in six weeks, which feels quite soon given the amount of work involved. Sophie: I think we should divide the project into three distinct parts: research, fieldwork, and the final presentation. That way each person has a clear responsibility. Adviser: I think that is a sensible structure. If you produce a draft of the research section, I am happy to provide feedback. Just make sure you submit it by Thursday evening so I have time to read it before the weekend. In terms of data collection, you should start with primary data from a survey conducted on campus. Speak to students and staff about their current waste disposal habits. Sophie: For academic journals, I plan to use the university's online database. It gives us access to thousands of peer-reviewed articles. Adviser: Good thinking. Have you decided who will manage the overall coordination of the project? Rahul: We discussed it and Sophie has agreed to lead the group, given her experience with research projects. Adviser: Excellent. The report must be a minimum of three thousand words long. Any shorter and it will not meet the assessment criteria. Sophie: Noted. We are planning to meet in the library study room on Saturday afternoon to work on the first draft together. Adviser: Perfect. Good luck to both of you.", "s3_end": "That is the end of Section Three. You now have thirty seconds to check your answers to questions twenty one to thirty.", "s4_intro": "Section Four. Questions thirty one to forty. You will hear a lecture from a geography professor about city planning and green spaces. Listen carefully and answer questions thirty one to forty.", "s4_main": "Good afternoon, everyone. Today I want to talk about the role of green spaces in modern city planning. A green space, in urban planning terms, is any area covered by natural vegetation within a city. This includes parks, street trees, community gardens, and green rooftops. Research consistently shows that access to parks and green areas significantly reduces stress levels in urban residents. One widely cited study found a reduction of up to twenty-two percent in self-reported stress among people who had regular access to nearby parks. Urban planners generally agree that no resident should have to travel more than three hundred metres from their home to reach the nearest park or green area. The City of Melbourne allocates approximately thirty-three percent of its total land area for parks, reserves, and recreational green zones. The key challenge facing most city planners is balancing the need for green space with increasing pressure for residential and commercial development. One innovative solution is the concept of Pocket Parks. These are very small green areas of approximately two hundred square metres, which can be inserted into tight urban spaces between buildings. Now let us look at the planned layout for the Riverdale Community Park. In the northwest zone, you will find the children's playground. Moving across to the northeast zone, this is where the outdoor fitness station will be installed. In the southwest zone, residents will have access to the community garden beds. Finally, in the southeast zone, the plans show a designated dog exercise zone, which has been requested by many local families. That concludes today's lecture.", "s4_end": "That is the end of Section Four. You now have ten minutes to transfer your answers to the answer sheet. This is the end of the listening test."};
+
+const SECTION_FLOW = {
+  0: ["s1_intro","s1_main","s1_end"],
+  1: ["s2_intro","s2_main","s2_end"],
+  2: ["s3_intro","s3_main","s3_end"],
+  3: ["s4_intro","s4_main","s4_end"],
+};
+
+let audioState = {
+  secIdx: 0,
+  partIdx: 0,
+  playing: false,
+  paused: false,
+  done: false,
+  elapsed: 0,
+  total: 0,
+  currentText: "",
+  utterance: null,
+  playedSections: {},
+  rate: 0.88,
+  timer: null,
+};
+
+function getVoice() {
+  const voices = speechSynthesis.getVoices();
+  // Prefer British English female
+  const pref = ["en-GB","en-AU","en-US"];
+  for(const locale of pref){
+    const v = voices.find(v => v.lang.startsWith(locale) && v.name.toLowerCase().includes("female"));
+    if(v) return v;
+    const v2 = voices.find(v => v.lang.startsWith(locale));
+    if(v2) return v2;
+  }
+  return voices[0] || null;
+}
+
+function estimateDuration(text, rate){
+  // avg words per minute for TTS at rate 1.0 = ~150 wpm
+  const words = text.split(/\s+/).length;
+  return Math.round((words / (150 * rate)) * 60);
+}
+
+function updateAudioUI(){
+  const st = audioState;
+  const dot = document.getElementById("audio-dot");
+  const statusTxt = document.getElementById("audio-status-txt");
+  const playBtn = document.getElementById("audio-play-btn");
+  const progFill = document.getElementById("audio-prog-fill");
+  const timeEl = document.getElementById("audio-time");
+
+  if(!dot) return;
+
+  const flow = SECTION_FLOW[st.secIdx];
+  const partName = flow ? flow[st.partIdx] : "";
+  const partLabels = {
+    s1_intro:"Introducing Section 1...", s1_main:"Playing: Priya's Enrolment Conversation", s1_end:"End of Section 1",
+    s2_intro:"Introducing Section 2...", s2_main:"Playing: Community Orientation Recording", s2_end:"End of Section 2",
+    s3_intro:"Introducing Section 3...", s3_main:"Playing: University Project Discussion", s3_end:"End of Section 3",
+    s4_intro:"Introducing Section 4...", s4_main:"Playing: Geography Lecture on Green Spaces", s4_end:"End of Section 4",
+  };
+
+  if(st.done){
+    dot.className="audio-status-dot done";
+    statusTxt.textContent = "✅ Section complete. Check your answers, then submit.";
+    playBtn.textContent="▶ Play Next Section";
+    playBtn.disabled = st.secIdx >= 3;
+  } else if(st.playing){
+    dot.className="audio-status-dot playing";
+    statusTxt.textContent = partLabels[partName] || "Playing...";
+    playBtn.textContent = "⏸ Pause";
+    playBtn.disabled = false;
+  } else if(st.paused){
+    dot.className="audio-status-dot paused";
+    statusTxt.textContent = "⏸ Paused — " + (partLabels[partName]||"");
+    playBtn.textContent = "▶ Resume";
+    playBtn.disabled = false;
+  } else {
+    dot.className="audio-status-dot";
+    const secNames=["Section 1: Enrolment Conversation","Section 2: Orientation Recording","Section 3: University Discussion","Section 4: Geography Lecture"];
+    statusTxt.textContent = "Ready to play — " + (secNames[st.secIdx]||"");
+    playBtn.textContent = "▶ Play Audio";
+    playBtn.disabled = false;
+  }
+
+  // Progress
+  if(progFill && st.total > 0){
+    const pct = Math.min(100, Math.round(st.elapsed / st.total * 100));
+    progFill.style.width = pct + "%";
+  }
+  if(timeEl && st.total > 0){
+    const fmtT = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    timeEl.textContent = fmtT(st.elapsed) + " / " + fmtT(st.total);
+  }
+
+  // Section buttons
+  for(let i=0;i<4;i++){
+    const btn = document.getElementById("audio-sec-"+i);
+    if(!btn) continue;
+    btn.className = "audio-sec-btn" +
+      (st.secIdx===i&&(st.playing||st.paused)?" active":"") +
+      (st.playedSections[i]?" played":"");
+  }
+}
+
+function playPart(secIdx, partIdx){
+  speechSynthesis.cancel();
+  clearInterval(audioState.timer);
+
+  const flow = SECTION_FLOW[secIdx];
+  if(!flow || partIdx >= flow.length){
+    audioState.done = true;
+    audioState.playing = false;
+    audioState.playedSections[secIdx] = true;
+    updateAudioUI();
+    return;
+  }
+
+  const scriptKey = flow[partIdx];
+  const text = AUDIO_SCRIPTS[scriptKey];
+  if(!text){ playPart(secIdx, partIdx+1); return; }
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = audioState.rate;
+  utter.pitch = 1.0;
+  utter.volume = 1.0;
+
+  // Set voice after voices load
+  const setVoice = () => { const v = getVoice(); if(v) utter.voice = v; };
+  if(speechSynthesis.getVoices().length > 0) setVoice();
+  else speechSynthesis.onvoiceschanged = setVoice;
+
+  const estDur = estimateDuration(text, audioState.rate);
+  audioState.total = (partIdx === 1) ? estDur : Math.min(estDur, 20);
+  audioState.elapsed = 0;
+  audioState.currentText = text;
+  audioState.utterance = utter;
+  audioState.playing = true;
+  audioState.paused = false;
+  audioState.done = false;
+  audioState.secIdx = secIdx;
+  audioState.partIdx = partIdx;
+
+  utter.onstart = () => {
+    audioState.timer = setInterval(()=>{
+      audioState.elapsed = Math.min(audioState.total, audioState.elapsed+1);
+      updateAudioUI();
+    }, 1000);
+  };
+  utter.onend = () => {
+    clearInterval(audioState.timer);
+    audioState.playing = false;
+    // Auto-play next part
+    setTimeout(() => playPart(secIdx, partIdx+1), 800);
+  };
+  utter.onerror = (e) => {
+    clearInterval(audioState.timer);
+    audioState.playing = false;
+    const st = document.getElementById("audio-status-txt");
+    if(st) st.textContent = "⚠️ Browser audio error. Try a different browser (Chrome recommended).";
+    updateAudioUI();
+  };
+
+  speechSynthesis.speak(utter);
+  updateAudioUI();
+}
+
+function audioPlayPause(){
+  if(audioState.done && audioState.secIdx < 3){
+    // Play next section
+    audioState.done = false;
+    audioState.secIdx++;
+    audioState.partIdx = 0;
+    audioState.elapsed = 0;
+    playPart(audioState.secIdx, 0);
+    return;
+  }
+  if(audioState.playing){
+    speechSynthesis.pause();
+    clearInterval(audioState.timer);
+    audioState.playing = false;
+    audioState.paused = true;
+  } else if(audioState.paused){
+    speechSynthesis.resume();
+    audioState.playing = true;
+    audioState.paused = false;
+    audioState.timer = setInterval(()=>{
+      audioState.elapsed = Math.min(audioState.total, audioState.elapsed+1);
+      updateAudioUI();
+    }, 1000);
+  } else {
+    playPart(audioState.secIdx, audioState.partIdx);
+  }
+  updateAudioUI();
+}
+
+function audioJumpSection(i){
+  speechSynthesis.cancel();
+  clearInterval(audioState.timer);
+  audioState.secIdx = i;
+  audioState.partIdx = 0;
+  audioState.playing = false;
+  audioState.paused = false;
+  audioState.done = false;
+  audioState.elapsed = 0;
+  updateAudioUI();
+}
+
+function audioSetSpeed(rate){
+  audioState.rate = rate;
+  const el = document.getElementById("audio-speed-btn");
+  if(el) el.textContent = "🔄 Speed: "+rate+"x";
+}
+
+function audioStop(){
+  speechSynthesis.cancel();
+  clearInterval(audioState.timer);
+  audioState.playing = false;
+  audioState.paused = false;
+  updateAudioUI();
+}
+
+// Init on page load
+window.addEventListener("load", ()=>{
+  setTimeout(updateAudioUI, 500);
+  // Preload voices
+  speechSynthesis.getVoices();
+});
+
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+</script>
+</body>
+</html>
